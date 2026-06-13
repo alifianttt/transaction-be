@@ -11,7 +11,7 @@ class TransactionController {
 
   async getById(req, res, next) {
     try {
-      const data = await transactionService.getById(parseInt(req.params.id));
+      const data = await transactionService.getById(req.params.id);
       return res.json({ success: true, data });
     } catch (err) {
       return res.status(404).json({ success: false, message: err.message });
@@ -20,8 +20,7 @@ class TransactionController {
 
   async create(req, res, next) {
     try {
-      const { tanggal_transaksi, jenis_produk, quantitas, tipe_pembayaran } = req.body;
-      const data = await transactionService.create({ tanggal_transaksi, jenis_produk, quantitas: parseInt(quantitas), tipe_pembayaran });
+      const data = await transactionService.create(req.body);
       return res.status(201).json({ success: true, message: 'Transaksi berhasil ditambahkan', data });
     } catch (err) {
       return res.status(400).json({ success: false, message: err.message });
@@ -30,8 +29,7 @@ class TransactionController {
 
   async update(req, res, next) {
     try {
-      const { tanggal_transaksi, jenis_produk, quantitas, tipe_pembayaran } = req.body;
-      const data = await transactionService.update(parseInt(req.params.id), { tanggal_transaksi, jenis_produk, quantitas: parseInt(quantitas), tipe_pembayaran });
+      const data = await transactionService.update(req.params.id, req.body);
       return res.json({ success: true, message: 'Transaksi berhasil diperbarui', data });
     } catch (err) {
       return res.status(400).json({ success: false, message: err.message });
@@ -40,7 +38,7 @@ class TransactionController {
 
   async delete(req, res, next) {
     try {
-      await transactionService.delete(parseInt(req.params.id));
+      await transactionService.delete(req.params.id);
       return res.json({ success: true, message: 'Transaksi berhasil dihapus' });
     } catch (err) {
       return res.status(404).json({ success: false, message: err.message });
